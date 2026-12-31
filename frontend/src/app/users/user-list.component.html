@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="mb-6">
+    <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--brand-muted)]">Directory</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-[var(--brand-ink)]">Users</h2>
+  </div>
+
+  @if (users$ | async; as users) {
+    <section class="overflow-hidden rounded-[32px] border border-[var(--border-soft)] bg-[var(--surface-strong)] shadow-[0_28px_80px_rgba(15,23,42,0.09)]">
+      <div class="divide-y divide-slate-200">
+        @for (user of users; track user._id) {
+          <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+            <div>
+              <p class="font-semibold text-slate-900">{{ user.name }}</p>
+              <p class="mt-1 text-sm text-slate-500">{{ user.role }}</p>
+            </div>
+            <a
+              [routerLink]="['/user-list', user._id]"
+              class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-300 hover:text-[var(--brand-ink)]"
+            >
+              View Details
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>

@@ -1,0 +1,114 @@
+<div class="container">
+  @if (toastMessage) {
+    <div class="toast-notification fixed left-1/2 top-6 z-50 -translate-x-1/2 rounded-2xl border border-emerald-200 bg-emerald-50 px-6 py-4 text-sm font-medium text-emerald-800 shadow-2xl shadow-emerald-200/60">
+      {{ toastMessage }}
+    </div>
+  }
+
+  <div class="page-header">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--brand-muted)]">Attendance</p>
+      <h2 class="mt-2 text-3xl font-semibold tracking-tight text-[var(--brand-ink)]">Manage Participants</h2>
+    </div>
+    <button class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-50" (click)="goBack()">
+      Back to Events
+    </button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-container rounded-[32px] border border-[var(--border-soft)] bg-white/80 p-10 shadow-[0_24px_70px_rgba(15,23,42,0.08)]">
+      <div class="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-[var(--brand-ink)]"></div>
+      <p class="mt-4 text-sm text-slate-600">Loading...</p>
+    </div>
+  } @else if (event) {
+    <section class="event-info rounded-[32px] border border-[var(--border-soft)] bg-[var(--surface-strong)] p-6 shadow-[0_28px_80px_rgba(15,23,42,0.09)]">
+      <div>
+        <h3 class="text-2xl font-semibold text-slate-950">{{ event.eventName || event.name }}</h3>
+        @if (event.date && event.location) {
+          <p class="mt-2 text-sm text-slate-500">
+            {{ event.date | date: 'medium' }} • {{ event.location }}
+          </p>
+        }
+      </div>
+      <div class="mt-5">
+        @if (event.description) {
+          <p class="text-slate-700">{{ event.description }}</p>
+        }
+        <p class="capacity-info mt-4 text-sm text-slate-600">
+          <strong>Capacity:</strong>
+          {{ event.participantCount || 0 }}
+          @if (event.maxCapacity) {
+            / {{ event.maxCapacity }}
+          } @else {
+            (Unlimited)
+          }
+        </p>
+      </div>
+    </section>
+
+    <section class="add-participant-section rounded-[32px] border border-[var(--border-soft)] bg-[var(--surface-strong)] p-6 shadow-[0_28px_80px_rgba(15,23,42,0.09)]">
+      <h3 class="text-xl font-semibold text-[var(--brand-ink)]">Add Participant</h3>
+      <div class="mt-5">
+        @if (isAtCapacity()) {
+          <p class="warning rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700">This event is at maximum capacity.</p>
+        } @else if (availableUsers.length === 0) {
+          <p class="text-sm text-slate-600">All users are already participants in this event.</p>
+        } @else {
+          <div class="add-form">
+            <label class="flex-1">
+              <span class="mb-2 block text-sm font-medium text-slate-700">Select User</span>
+              <select
+                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:ring-4 focus:ring-slate-200"
+                [(ngModel)]="selectedUserId"
+                [ngModelOptions]="{ standalone: true }"
+              >
+                <option [ngValue]="undefined">Choose a user</option>
+                @for (user of availableUsers; track user._id) {
+                  <option [ngValue]="user._id">
+                    {{ user.name }} ({{ user.role }})
+                  </option>
+                }
+              </select>
+            </label>
+            <button class="rounded-2xl bg-[var(--brand-ink)] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_rgba(18,32,51,0.16)] hover:bg-[var(--brand-deep)] disabled:cursor-not-allowed disabled:bg-slate-300" (click)="addParticipant()" [disabled]="!selectedUserId">
+              Add Participant
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="rounded-[32px] border border-[var(--border-soft)] bg-[var(--surface-strong)] p-6 shadow-[0_28px_80px_rgba(15,23,42,0.09)]">
+      <h3 class="text-xl font-semibold text-[var(--brand-ink)]">
+        Current Participants ({{ event.participantDetails?.length || 0 }})
+      </h3>
+      <div class="mt-5">
+        @if (event.participantDetails && event.participantDetails.length > 0) {
+          <div class="space-y-3">
+            @for (participant of event.participantDetails; track participant._id) {
+              <div class="participant-item rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4">
+                <div class="participant-info">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-[var(--brand-ink)]">
+                    {{ participant.name.charAt(0) }}
+                  </div>
+                  <div>
+                    <span class="participant-name block">{{ participant.name }}</span>
+                    <span class="participant-role mt-2 inline-flex">{{ participant.role }}</span>
+                  </div>
+                </div>
+                <div class="actions flex flex-wrap items-center gap-3">
+                  <a class="text-sm font-semibold text-[var(--brand-ink)] hover:text-[var(--brand-deep)]" [routerLink]="['/user-list', participant._id]">View Details</a>
+                  <button class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700 transition hover:bg-red-100" (click)="removeParticipant(participant._id!)" title="Remove">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="no-participants rounded-2xl border border-dashed border-slate-300 px-4 py-6 text-center text-slate-600">No participants yet. Add some above.</p>
+        }
+      </div>
+    </section>
+  }
+</div>

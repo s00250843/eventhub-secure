@@ -1,0 +1,135 @@
+.app-shell {
+  min-height: 100%;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--border-soft);
+  background: rgba(245, 247, 248, 0.82);
+  backdrop-filter: blur(18px);
+}
+
+.app-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-nav__link {
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #405266;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-nav__link:hover,
+.app-nav__link--active {
+  border-color: rgba(18, 32, 51, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--brand-ink);
+  box-shadow: 0 10px 30px rgba(18, 32, 51, 0.08);
+}
+
+.app-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.app-account__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-account__name,
+.app-account__role {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.86);
+  color: #405266;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-account__role {
+  background: rgba(216, 225, 234, 0.52);
+  color: var(--brand-ink);
+  text-transform: capitalize;
+}
+
+.app-account__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-ink);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 16px 40px rgba(18, 32, 51, 0.18);
+}
+
+.app-account__action:hover {
+  background: var(--brand-deep);
+}
+
+.app-account__action--ghost {
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--brand-ink);
+  box-shadow: none;
+}
+
+.app-main {
+  padding-bottom: 40px;
+}
+
+@media (max-width: 900px) {
+  .app-header__inner {
+    align-items: flex-start;
+  }
+
+  .app-nav,
+  .app-account {
+    width: 100%;
+  }
+
+  .app-account {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-nav__link,
+  .app-account__action,
+  .app-account__name,
+  .app-account__role {
+    width: 100%;
+    justify-content: center;
+  }
+}

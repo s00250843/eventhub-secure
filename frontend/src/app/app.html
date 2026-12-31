@@ -1,0 +1,45 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <nav class="app-nav" aria-label="Primary">
+        <a
+          routerLink="/events"
+          routerLinkActive="app-nav__link--active"
+          [routerLinkActiveOptions]="{ exact: false }"
+          class="app-nav__link"
+        >
+          Dashboard
+        </a>
+        @if ((authService.currentUser$ | async)?.role === 'organiser' || (authService.currentUser$ | async)?.role === 'admin') {
+          <a
+            routerLink="/analytics"
+            routerLinkActive="app-nav__link--active"
+            [routerLinkActiveOptions]="{ exact: false }"
+            class="app-nav__link"
+          >
+            Analytics
+          </a>
+        }
+      </nav>
+      <nav class="app-account" aria-label="Authentication">
+        @if (authService.isAuthenticated$ | async) {
+          <div class="app-account__identity">
+            <span class="app-account__name">
+              {{ (authService.currentUser$ | async)?.name || (authService.currentUser$ | async)?.email }}
+            </span>
+            <span class="app-account__role">
+              {{ (authService.currentUser$ | async)?.role || (authService.currentUser$ | async)?.email }}
+            </span>
+          </div>
+          <button type="button" class="app-account__action" (click)="onLogout()">Logout</button>
+        } @else {
+          <a routerLink="/login" class="app-account__action app-account__action--ghost">Login</a>
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,20 @@
+.DS_Store
+
+# Preserve old nested repo metadata locally without committing it
+**/.git.nested-backup/
+
+# Root-level dependency and build artifacts
+node_modules/
+dist/
+build/
+**/.npm-cache/
+playwright-report/
+test-results/
+**/playwright-report/
+**/test-results/
+
+# Local environment files
+.env
+
+# Submission exclusions
+proposal.md

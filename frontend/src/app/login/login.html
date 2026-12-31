@@ -1,0 +1,64 @@
+<div class="container login-page">
+  <section class="login-card rounded-[32px] border border-[var(--border-soft)] bg-[var(--surface-strong)] p-8 shadow-[0_30px_90px_rgba(15,23,42,0.1)] backdrop-blur">
+    <div class="text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--brand-muted)]">Welcome back</p>
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight text-[var(--brand-ink)]">Login</h1>
+      <p class="mt-2 text-sm text-slate-600">Sign in to manage events and participants.</p>
+      <p class="mt-3 text-sm text-slate-600">
+        Need an account?
+        <a routerLink="/signup" class="font-semibold text-[var(--brand-ink)] transition hover:text-[var(--brand-deep)]">Sign up</a>
+      </p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="mt-6 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form class="login-form mt-8" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-slate-700">Email</span>
+        <input
+          data-testid="login-email-input"
+          class="full-width rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+          formControlName="email"
+          type="email"
+          autocomplete="email"
+        />
+        @if (loginForm.get('email')?.hasError('required') && loginForm.get('email')?.touched) {
+          <span class="mt-2 block text-sm text-red-600">Email is required</span>
+        }
+        @if (loginForm.get('email')?.hasError('email') && loginForm.get('email')?.touched) {
+          <span class="mt-2 block text-sm text-red-600">Enter a valid email address</span>
+        }
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-slate-700">Password</span>
+        <input
+          data-testid="login-password-input"
+          class="full-width rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+          formControlName="password"
+          type="password"
+          autocomplete="current-password"
+        />
+        @if (loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched) {
+          <span class="mt-2 block text-sm text-red-600">Password is required</span>
+        }
+        @if (loginForm.get('password')?.hasError('minlength') && loginForm.get('password')?.touched) {
+          <span class="mt-2 block text-sm text-red-600">Password must be at least 6 characters long</span>
+        }
+      </label>
+
+      <button
+        data-testid="login-submit-button"
+        class="full-width rounded-2xl bg-[var(--brand-ink)] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_rgba(18,32,51,0.16)] hover:bg-[var(--brand-deep)] disabled:cursor-not-allowed disabled:bg-slate-300"
+        type="submit"
+        [disabled]="loginForm.invalid"
+      >
+        Login
+      </button>
+    </form>
+  </section>
+</div>
