@@ -1,0 +1,129 @@
+<div class="container">
+  <div class="mb-6">
+    <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--brand-muted)]">Events</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-[var(--brand-ink)]">
+      {{ isEditMode ? 'Edit Event' : 'Create New Event' }}
+    </h2>
+  </div>
+
+  <form
+    data-testid="event-form"
+    [formGroup]="eventForm"
+    (ngSubmit)="onSubmit()"
+    class="event-form rounded-[32px] border border-[var(--border-soft)] bg-[var(--surface-strong)] p-6 shadow-[0_28px_80px_rgba(15,23,42,0.09)]"
+  >
+    <div class="form-field">
+      <label for="name" class="mb-2 block text-sm font-medium text-slate-700">Event Name <span class="required">*</span></label>
+      <input
+        id="name"
+        data-testid="event-name-input"
+        type="text"
+        formControlName="name"
+        placeholder="Enter event name"
+        class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+      />
+      @if (eventForm.get('name')?.invalid && eventForm.get('name')?.touched) {
+        <div class="error mt-2 text-sm text-red-600">{{ getErrorMessage('name') }}</div>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="description" class="mb-2 block text-sm font-medium text-slate-700">Description <span class="required">*</span></label>
+      <textarea
+        id="description"
+        data-testid="event-description-input"
+        formControlName="description"
+        rows="4"
+        placeholder="Enter event description"
+        class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+      ></textarea>
+      @if (eventForm.get('description')?.invalid && eventForm.get('description')?.touched) {
+        <div class="error mt-2 text-sm text-red-600">{{ getErrorMessage('description') }}</div>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="date" class="mb-2 block text-sm font-medium text-slate-700">Event Date & Time <span class="required">*</span></label>
+      <input
+        id="date"
+        data-testid="event-date-input"
+        type="datetime-local"
+        formControlName="date"
+        class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+      />
+      @if (eventForm.get('date')?.invalid && eventForm.get('date')?.touched) {
+        <div class="error mt-2 text-sm text-red-600">{{ getErrorMessage('date') }}</div>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="location" class="mb-2 block text-sm font-medium text-slate-700">Location <span class="required">*</span></label>
+      <input
+        id="location"
+        data-testid="event-location-input"
+        type="text"
+        formControlName="location"
+        placeholder="Enter event location"
+        class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+      />
+      @if (eventForm.get('location')?.invalid && eventForm.get('location')?.touched) {
+        <div class="error mt-2 text-sm text-red-600">{{ getErrorMessage('location') }}</div>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="imageUrl" class="mb-2 block text-sm font-medium text-slate-700">Event Image URL (optional)</label>
+      <input
+        id="imageUrl"
+        data-testid="event-image-input"
+        type="url"
+        formControlName="imageUrl"
+        placeholder="https://picsum.photos/seed/event-1/800/500"
+        class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-sm text-slate-700 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+      />
+      <p class="mt-2 text-sm text-slate-600">
+        Try a mock image like
+        <span class="font-medium text-slate-900">https://picsum.photos/seed/tech-event/800/500</span>
+      </p>
+      <p class="mt-1 text-sm text-slate-600">
+        Other quick options:
+        <span class="font-medium text-slate-900">https://picsum.photos/seed/music-event/800/500</span>,
+        <span class="font-medium text-slate-900">https://picsum.photos/seed/community-event/800/500</span>
+      </p>
+    </div>
+
+    <div class="form-field">
+      <label for="maxCapacity" class="mb-2 block text-sm font-medium text-slate-700">Maximum Capacity (optional)</label>
+      <input
+        id="maxCapacity"
+        data-testid="event-capacity-input"
+        type="number"
+        formControlName="maxCapacity"
+        min="1"
+        placeholder="Enter max capacity"
+        class="w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+      />
+      @if (eventForm.get('maxCapacity')?.invalid && eventForm.get('maxCapacity')?.touched) {
+        <div class="error mt-2 text-sm text-red-600">{{ getErrorMessage('maxCapacity') }}</div>
+      }
+    </div>
+
+    <div class="form-actions mt-6 flex flex-wrap gap-3">
+      <button
+        data-testid="submit-event-button"
+        type="submit"
+        class="rounded-2xl bg-[var(--brand-ink)] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_rgba(18,32,51,0.16)] hover:bg-[var(--brand-deep)]"
+      >
+        {{ isEditMode ? 'Update Event' : 'Create Event' }}
+      </button>
+      <button
+        data-testid="cancel-event-button"
+        type="button"
+        class="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+        (click)="onCancel()"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,50 @@
+# Secrets come from .env (created by ./scripts/generate-keys.sh, never committed). [T3, S2]
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    # No "ports:" section: MongoDB is reachable only from the backend on the internal Docker
+    # network, not from the host or the internet (the Week 3 Shodan example). [T3]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?run scripts/generate-keys.sh}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?run scripts/generate-keys.sh}
+      MONGO_APP_USER: ${MONGO_APP_USER}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+      - ./mongo/init-app-user.js:/docker-entrypoint-initdb.d/init-app-user.js:ro
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_NAME: eventhub
+      DB_CONN_STRING: mongodb://${MONGO_APP_USER}:${MONGO_APP_PASSWORD}@mongo:27017/eventhub?authSource=eventhub
+      PII_ENCRYPTION_KEY: ${PII_ENCRYPTION_KEY:?run scripts/generate-keys.sh}
+      EMAIL_INDEX_KEY: ${EMAIL_INDEX_KEY:?run scripts/generate-keys.sh}
+      JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY:?run scripts/generate-keys.sh}
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:?run scripts/generate-keys.sh}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:4200}
+      AUDIT_LOG_PATH: /app/logs/audit.log
+    volumes:
+      - audit-logs:/app/logs
+    ports:
+      - "127.0.0.1:3000:3000" # only reachable from this machine
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:4200:80"
+
+volumes:
+  mongo-data:
+  audit-logs:

@@ -1,0 +1,20 @@
+<div class="container">
+  @if (user$ | async; as user) {
+    <section class="max-w-2xl rounded-[32px] border border-[var(--border-soft)] bg-[var(--surface-strong)] p-6 shadow-[0_28px_80px_rgba(15,23,42,0.09)]">
+      <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--brand-muted)]">User</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[var(--brand-ink)]">{{ user.name }}</h1>
+      <div class="mt-6 space-y-3 text-slate-700">
+        <p><span class="font-semibold text-slate-900">Date of Birth:</span> {{ user.dob | date: 'longDate' }}</p>
+        <p><span class="font-semibold text-slate-900">Role:</span> {{ user.role }}</p>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-50" routerLink="/user-list">
+          Back
+        </a>
+        <button class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-100" (click)="deleteUser()">
+          Delete
+        </button>
+      </div>
+    </section>
+  }
+</div>

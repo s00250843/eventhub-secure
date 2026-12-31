@@ -1,0 +1,23 @@
+.login-page {
+  // Header is outside this component; subtracting an estimate avoids unnecessary scrolling while keeping the card centered.
+  min-height: calc(100svh - 140px);
+  display: grid;
+  place-items: center;
+  padding: 0 16px 48px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.full-width {
+  width: 100%;
+}

@@ -1,0 +1,47 @@
+.event-form {
+  max-width: 600px;
+  margin: 20px 0;
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+  }
+}
+
+.form-field {
+  margin-bottom: 20px;
+  
+  @media (max-width: 768px) {
+    margin-bottom: 16px;
+  }
+}
+
+.required {
+  color: #d32f2f;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 80px;
+  
+  @media (max-width: 768px) {
+    min-height: 100px;
+  }
+}
+
+.error {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 5px;
+  
+  @media (max-width: 768px) {
+    font-size: 13px;
+  }
+}
+
+.form-actions {
+  @media (max-width: 768px) {
+    flex-direction: column-reverse;
+  }
+}

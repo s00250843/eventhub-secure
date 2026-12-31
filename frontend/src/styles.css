@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --brand-ink: #122033;
+  --brand-deep: #1c2f45;
+  --brand-muted: #51657d;
+  --brand-soft: #d8e1ea;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --border-soft: rgba(15, 23, 42, 0.08);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(81, 101, 125, 0.14), transparent 34%),
+    linear-gradient(180deg, #f5f7f8 0%, #eef1f4 52%, #f8fafb 100%);
+  color: #0f172a;
+  font-family: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+body {
+  min-height: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+::selection {
+  background: rgba(28, 47, 69, 0.16);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+}

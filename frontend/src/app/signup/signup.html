@@ -1,0 +1,85 @@
+<div class="container signup-page">
+  <section class="signup-card rounded-[32px] border border-[var(--border-soft)] bg-[var(--surface-strong)] p-8 shadow-[0_30px_90px_rgba(15,23,42,0.1)] backdrop-blur">
+    <div class="text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--brand-muted)]">Create account</p>
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight text-[var(--brand-ink)]">Sign Up</h1>
+      <p class="mt-2 text-sm text-slate-600">Create an attendee account to browse and join events.</p>
+      <p class="mt-3 text-sm text-slate-600">
+        Already have an account?
+        <a routerLink="/login" class="font-semibold text-[var(--brand-ink)] transition hover:text-[var(--brand-deep)]">Login</a>
+      </p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="mt-6 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (successMessage) {
+      <div class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        {{ successMessage }}
+      </div>
+    }
+
+    <form class="signup-form mt-8" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-slate-700">Name</span>
+        <input
+          class="full-width rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+          formControlName="name"
+          type="text"
+          autocomplete="name"
+        />
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-slate-700">Email</span>
+        <input
+          class="full-width rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+          formControlName="email"
+          type="email"
+          autocomplete="email"
+        />
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-slate-700">Date of birth</span>
+        <input
+          class="full-width rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+          formControlName="dob"
+          type="date"
+          autocomplete="bday"
+        />
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-slate-700">Password</span>
+        <input
+          class="full-width rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+          formControlName="password"
+          type="password"
+          autocomplete="new-password"
+        />
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-slate-700">Confirm password</span>
+        <input
+          class="full-width rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-900 outline-none focus:border-[var(--brand-muted)] focus:bg-white focus:ring-4 focus:ring-slate-200"
+          formControlName="confirmPassword"
+          type="password"
+          autocomplete="new-password"
+        />
+      </label>
+
+      <button
+        class="full-width rounded-2xl bg-[var(--brand-ink)] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_rgba(18,32,51,0.16)] hover:bg-[var(--brand-deep)] disabled:cursor-not-allowed disabled:bg-slate-300"
+        type="submit"
+        [disabled]="signupForm.invalid"
+      >
+        Sign Up
+      </button>
+    </form>
+  </section>
+</div>
